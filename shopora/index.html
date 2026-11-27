@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopora – Online Shopping Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top announcement bar -->
+  <div class="topbar">🚚 Free shipping on orders over $50 · New arrivals every week</div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-row">
+      <a href="#home" class="logo">🛍️ Shopora</a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products, brands, categories...">
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle dark/light mode">🌙</button>
+        <button id="wishlistBtn" class="icon-btn" title="Wishlist">♡<span class="badge hide" id="wishlistCount">0</span></button>
+        <button id="cartBtn" class="icon-btn" title="Cart">🛒<span class="badge hide" id="cartCount">0</span></button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <nav class="cat-nav" id="catNav">
+      <div class="container">
+        <a href="#products" class="nav-link active" data-cat="all">All</a>
+        <a href="#products" class="nav-link" data-cat="smartphones">📱 Smartphones</a>
+        <a href="#products" class="nav-link" data-cat="laptops">💻 Laptops</a>
+        <a href="#products" class="nav-link" data-cat="headphones">🎧 Headphones</a>
+        <a href="#products" class="nav-link" data-cat="watches">⌚ Watches</a>
+        <a href="#products" class="nav-link" data-cat="shoes">👟 Shoes</a>
+        <a href="#products" class="nav-link" data-cat="mens-clothing">👔 Men's</a>
+        <a href="#products" class="nav-link" data-cat="womens-clothing">👗 Women's</a>
+        <a href="#products" class="nav-link" data-cat="home-accessories">🏠 Home</a>
+        <a href="#deals" class="nav-link">🔥 Deals</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero banner -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">🔥 Mega Sale — Up to 40% off</span>
+          <h1>Shop the Latest Tech, Style &amp; Home Essentials</h1>
+          <p>Discover premium products at unbeatable prices. Fast delivery, easy returns, and secure shopping.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="#deals" class="btn btn-glass btn-lg">View Deals</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>32+</strong><span>Products</span></div>
+            <div><strong>4.7★</strong><span>Avg rating</span></div>
+            <div><strong>Free</strong><span>Shipping $50+</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="float f1">📱</div>
+          <div class="float f2">🎧</div>
+          <div class="float f3">⌚</div>
+          <div class="float f4">👟</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop by Category</h2>
+            <p class="muted">Find exactly what you're looking for</p>
+          </div>
+        </div>
+        <div class="cat-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="section alt" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Products</h2>
+            <p class="muted">Our top-rated picks this week</p>
+          </div>
+          <button class="btn btn-outline" data-cat="all">View all</button>
+        </div>
+        <div class="products-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Special discounts -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>🔥 Special Discounts</h2>
+            <p class="muted">Limited-time offers you don't want to miss</p>
+          </div>
+        </div>
+        <div class="promo-grid">
+          <div class="promo p1" data-cat="watches">
+            <h3>Watches Sale</h3>
+            <p>Up to 40% off top brands</p>
+            <span>⌚</span>
+          </div>
+          <div class="promo p2" data-cat="headphones">
+            <h3>Audio Week</h3>
+            <p>Save up to 30% on headphones</p>
+            <span>🎧</span>
+          </div>
+          <div class="promo p3" data-cat="home-accessories">
+            <h3>Home Essentials</h3>
+            <p>Refresh your space for less</p>
+            <span>🏠</span>
+          </div>
+        </div>
+        <div class="products-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- All products with filters -->
+    <section class="section alt" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>All Products</h2>
+            <p class="muted" id="resultCount">0 products</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <select id="categoryFilter" aria-label="Filter by category"></select>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>🛍️ Shopora</h4>
+        <p>Your one-stop online store for tech, fashion, and home essentials.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#products" data-cat="smartphones">Smartphones</a>
+        <a href="#products" data-cat="laptops">Laptops</a>
+        <a href="#products" data-cat="shoes">Shoes</a>
+        <a href="#products" data-cat="home-accessories">Home Accessories</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#" class="dummy-link">Shipping Info</a>
+        <a href="#" class="dummy-link">Returns</a>
+        <a href="#" class="dummy-link">Contact Us</a>
+        <a href="#" class="dummy-link">FAQ</a>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p>Get deals straight to your inbox.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © 2026 Shopora – Online Shopping Store. This is a dummy demo website.
+    </div>
+  </footer>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>🛒 Your Cart</h3>
+      <button class="close-x" data-action="close" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="sum-row"><span>You save</span><span id="cartSavings">$0.00</span></div>
+      <div class="sum-row"><span>Shipping</span><span id="cartShipping">Free</span></div>
+      <div class="sum-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary btn-block" data-action="checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist drawer -->
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-head">
+      <h3>♥ My Wishlist</h3>
+      <button class="close-x" data-action="close" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <!-- Product details modal -->
+  <div class="modal" id="productModal">
+    <button class="close-x modal-close" data-action="close" aria-label="Close">✕</button>
+    <div id="detailBody"></div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal">
+    <button class="close-x modal-close" data-action="close" aria-label="Close">✕</button>
+    <h2>Checkout</h2>
+    <p class="muted">Dummy checkout. No real payment is processed.</p>
+    <div class="summary-box" id="checkoutSummary"></div>
+    <form id="checkoutForm" class="form-grid">
+      <label class="field full">Full name
+        <input type="text" name="fullName" placeholder="Jane Doe" required>
+      </label>
+      <label class="field full">Email
+        <input type="email" name="email" placeholder="jane@example.com" required>
+      </label>
+      <label class="field full">Address
+        <input type="text" name="address" placeholder="123 Main Street" required>
+      </label>
+      <label class="field">City
+        <input type="text" name="city" required>
+      </label>
+      <label class="field">ZIP code
+        <input type="text" name="zip" pattern="[0-9]{4,6}" required>
+      </label>
+      <label class="field full">Card number (dummy)
+        <input type="text" name="card" placeholder="4242 4242 4242 4242" pattern="[0-9 ]{16,19}" required>
+      </label>
+      <label class="field">Expiry
+        <input type="text" name="expiry" placeholder="MM/YY" required>
+      </label>
+      <label class="field">CVV
+        <input type="text" name="cvv" placeholder="123" pattern="[0-9]{3}" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block full">Place Order</button>
+    </form>
+  </div>
+
+  <!-- Order confirmation modal -->
+  <div class="modal small" id="orderModal">
+    <div class="success-icon">✅</div>
+    <h2>Order Confirmed!</h2>
+    <p>Order ID: <strong id="orderId"></strong></p>
+    <p id="orderMsg"></p>
+    <p id="orderDelivery" class="muted"></p>
+    <p class="muted small-text">Dummy order. No real payment was processed.</p>
+    <button class="btn btn-primary btn-block" data-action="close">Continue Shopping</button>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
